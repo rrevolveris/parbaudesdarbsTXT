@@ -1,5 +1,6 @@
-﻿using System.Reflection.Metadata.Ecma335;
-using static System.Net.Mime.MediaTypeNames;
+﻿using System.Collections.Generic;
+using System.IO;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 string path = Path.Combine(AppContext.BaseDirectory, "log.txt");
 
@@ -23,38 +24,38 @@ Console.WriteLine("Līnīju skaits: " + skaits);
 
 foreach (string line in File.ReadLines("log.txt"))
 {
-    if (line.Contains("INFO"))
+    if(string.IsNullOrWhiteSpace(line))
+    {
+        continue;
+    }
+    string[] parts = line.Split(':', 2);
+    string type = parts[0].Trim();
+
+    if (type == "INFO")
     {
         infoskaits++;
+        
     }
-    else if (line.Contains("WARNING"))
+
+
+    else if (type == "WARNING")
     {
         warningskaits++;
     }
-    else if (line.Contains("ERROR"))
+    else if (type == "ERROR")
     {
         errorskaits++;
+        errorlist.Add(line);
     }
 
-
-    string[] parts = line.Split(':');
-
-    if (parts.Length > 1)
+    if(parts.Length > 1)
     {
         string message = parts[1].Trim();
-
-
         if (message.Length > garakais.Length)
         {
             garakais = message;
         }
-    }
-   
-    if (line.Contains("ERROR"))
-    {
-        
-        errorlist.Add(line);
-        
+
     }
 
 }
